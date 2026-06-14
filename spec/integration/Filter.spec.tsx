@@ -1,8 +1,13 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { App } from '../../src/App'
+import { App } from '@/App'
+import { store } from '@/store/configureStore'
+import { reset } from '@/store/taskSlice'
 
 describe('Список задач', () => {
+  beforeEach(() => {
+    store.dispatch(reset())
+  })
   // Создаём приложение с задачами
   const setup = async () => {
     jest.useRealTimers()
