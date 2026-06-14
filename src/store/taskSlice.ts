@@ -55,11 +55,19 @@ export const taskListSlice = createSlice({
     toggleFilter: (state) => {
       state.filter = !state.filter
     },
+    reset: () => initialState,
   },
 })
 
-export const { addTask, completeTask, deleteTask, toggleTask, clearNotification, toggleFilter } =
-  taskListSlice.actions
+export const {
+  addTask,
+  completeTask,
+  deleteTask,
+  toggleTask,
+  clearNotification,
+  toggleFilter,
+  reset,
+} = taskListSlice.actions
 
 export default taskListSlice.reducer
 
