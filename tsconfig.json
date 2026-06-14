@@ -2,16 +2,22 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "allowJs": true,
-    "module": "nodenext",
+    "module": "commonjs",
+    "moduleResolution": "node",
     "esModuleInterop": true,
     "isolatedModules": true,
-    "moduleResolution": "nodenext",
     "lib": ["dom", "esnext"],
     "strict": true,
     "sourceMap": true,
     "target": "esnext",
-    "rootDir": ".",
-    "types": ["jest", "@testing-library/jest-dom", "node"]
+    "baseUrl": ".",
+    "types": ["jest", "@testing-library/jest-dom", "node"],
+    "paths": {
+      "src/*": ["./src/*"],
+      "@/*": ["src/*"],
+      "@components/*": ["src/components/*"],
+      "@utils/*": ["src/utils/*"]
+    }
   },
   "include": ["src", "jest.setup.ts", "spec", "global.d.ts"],
   "exclude": ["node_modules", "coverage"]

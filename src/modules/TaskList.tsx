@@ -1,23 +1,33 @@
-import { useDispatch, useSelector } from "react-redux";
-import { Empty } from "src/components/Empty";
-import { List } from "src/components/List";
-import { deleteTask, tasksSelector, toggleTask } from "src/store/taskSlice";
+import { useDispatch, useSelector } from 'react-redux'
+import { Empty } from '@components/Empty'
+import { List } from '@/components/List'
+import { FilterButton } from '@/components/FilterButton'
+import {
+  deleteTask,
+  toggleTask,
+  toggleFilter,
+  filterSelector,
+  filteredTasksSelector,
+} from '@/store/taskSlice'
 
 export const TaskList = () => {
-  const items = useSelector(tasksSelector);
-  const dispatch = useDispatch();
+  const items = useSelector(filteredTasksSelector)
+  const filter = useSelector(filterSelector)
+  const dispatch = useDispatch()
 
-  const handleDelete = (id: Task["id"]) => {
-    dispatch(deleteTask(id));
-  };
+  return (
+    <>
+      <FilterButton active={filter} onClick={() => dispatch(toggleFilter())} />
+      {items.length > 0 ? (
+        <List
+          items={items}
+          onDelete={(id) => dispatch(deleteTask(id))}
+          onToggle={(id) => dispatch(toggleTask(id))}
+        />
+      ) : (
+        <Empty />
+      )}
+    </>
+  )
+}
 
-  const handleToggle = (id: Task["id"]) => {
-    dispatch(toggleTask(id));
-  };
-
-  return items.length > 0 ? (
-    <List items={items} onDelete={handleDelete} onToggle={handleToggle} />
-  ) : (
-    <Empty />
-  );
-};

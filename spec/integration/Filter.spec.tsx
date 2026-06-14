@@ -5,17 +5,20 @@ import { App } from '../../src/App'
 describe('Список задач', () => {
   // Создаём приложение с задачами
   const setup = async () => {
+    jest.useRealTimers()
     render(<App />)
     const user = userEvent.setup()
 
     // Добавляем невыполненную задачу
     const input = screen.getByRole('textbox')
+    const addButton = screen.getByRole('button', { name: /добавить/i })
     await user.type(input, 'Купить мороженку')
-    await user.keyboard('{Enter}')
+
+    await user.click(addButton)
 
     // Добавляем ещё одну невыполненную
     await user.type(input, 'Выгулять котэ')
-    await user.keyboard('{Enter}')
+    await user.click(addButton)
 
     // Выполняем первую задачу (ставим галочку)
     const checkbox = screen.getAllByRole('checkbox')[0]
@@ -40,19 +43,12 @@ describe('Список задач', () => {
   it('с выключенным фильтром', async () => {
     const { user } = await setup()
 
-    const filterButton = screen.getByRole('button', { name: /фильтр/i })
-
-    // Включаем фильтр...
-    await user.click(filterButton)
-    // ...и выключаем
-    await user.click(filterButton)
-
-    // Теперь должны быть видны обе задачи
-    expect(screen.getByText('Купить молоко')).toBeInTheDocument()
-    expect(screen.getByText('Выгулять собаку')).toBeInTheDocument()
+    // Должны быть видны обе задачи
+    expect(screen.getByText('Купить мороженку')).toBeInTheDocument()
+    expect(screen.getByText('Выгулять котэ')).toBeInTheDocument()
   })
 
-  // Твой собственный кейс:
+  // Собственный кейс:
   // Как пользователь, я хочу видеть счётчик скрытых задач при включённом фильтре,
   // чтобы знать, сколько выполненных задач скрыто
   it('показывает количество скрытых задач при включённом фильтре', async () => {

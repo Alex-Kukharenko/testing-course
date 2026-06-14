@@ -1,9 +1,9 @@
-import { DeleteButton } from "./DeleteButton";
-
+import { DeleteButton } from './DeleteButton'
+import type { Task } from '@/utils/types'
 type Props = Task & {
-  onDelete: (id: Task["id"]) => void;
-  onToggle: (id: Task["id"]) => void;
-};
+  onDelete: (id: Task['id']) => void
+  onToggle: (id: Task['id']) => void
+}
 
 export const Item = (props: Props) => {
   return (
@@ -17,10 +17,8 @@ export const Item = (props: Props) => {
       <label htmlFor={props.id} onClick={() => props.onToggle(props.id)}>
         {props.done ? <s>{props.header}</s> : props.header}
       </label>
-      <DeleteButton
-        disabled={!props.done}
-        onClick={() => props.onDelete(props.id)}
-      />
+      <DeleteButton disabled={!props.done} onClick={() => props.onDelete(props.id)} />
     </li>
-  );
-};
+  )
+}
+
